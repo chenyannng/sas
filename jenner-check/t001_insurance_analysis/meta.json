@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_insurance_analysis",
+  "source_file": "insurance_analysis.sas",
+  "source_blob_sha": "96a658de4bac0901c2f3eae07db38857c4a80327",
+  "source_commit": "24a0aa64699eba5be6ddee59083a91365ed1b75a",
+  "notes": "proc import replaced by a 40-row datalines sample of insurance.csv; PROC UNIVARIATE step omitted; remaining steps unchanged"
+}

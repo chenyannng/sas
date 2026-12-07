@@ -1,0 +1,26 @@
+                                                   The Jenner System                06:06 Monday, December 7, 2026     1
+
+                                                   The FREQ Procedure
+
+                                            sex       Frequency     Percent
+                                            -------------------------------
+                                            female          17       42.50
+                                            male            23       57.50
+
+                                            smoker    Frequency     Percent
+                                            -------------------------------
+                                            no              30       75.00
+                                            yes             10       25.00
+                                                   The Jenner System                06:06 Monday, December 7, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                                              Variables in Creation Order
+
+                                      #    Variable      Type    Len    Label
+
+                                      8    sex_female    Num       8    sex female
+                                      9    sex_male      Num       8    sex male
+                                     10    smoker_no     Num       8    smoker no
+                                     11    smoker_yes    Num       8    smoker yes
+
