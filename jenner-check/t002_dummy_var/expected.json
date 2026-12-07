@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-07T06:06:32.376484Z",
+  "_captured_run_id": "r_9ae4607501a448698fc00bd9750234b0",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.INSURANCE has 40 observations and 7 variables.",
+    "NOTE: PROC GLMSELECT data=WORK.ADDFAKEY",
+    "NOTE: PROC CONTENTS data=WORK.WANT"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

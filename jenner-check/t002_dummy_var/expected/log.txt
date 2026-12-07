@@ -1,0 +1,61 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample of insurance.csv rows, standing in for the proc import below */
+5          data insurance;
+6          	infile datalines dsd truncover;
+7          	length sex $6 smoker $3 region $9;
+8          	input age sex $ bmi children smoker $ region $ charges;
+9          datalines;
+50         ;
+51         run;
+NOTE: DATA WORK.INSURANCE
+
+NOTE: Processing inline DATALINES (40 lines)
+
+NOTE: The data set WORK.INSURANCE has 40 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52
+53         /* Create dummy variables with glmselect*/
+54         %let DSIn    = insurance;     /* name of input data set */
+55         %let VarList = sex smoker; /* name of categorical variables */
+56
+57         proc freq data=&DSIn;
+58             tables &VarList /nocum;
+59         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+60
+61         /* 1. add a fake response variable */
+62         data AddFakeY / view=AddFakeY;
+63         set &DSIn;
+64         _Y = 0;
+65         run;
+NOTE: DATA step view saved: AddFakeY
+66
+67         /* 2. Create the dummy variables as a GLM design matrix. Include the original variables, if desired */
+68         proc glmselect data=AddFakeY NOPRINT outdesign(addinputvars)=Want(drop=_Y);
+69         class      &VarList;   /* list the categorical variables here */
+70         model _Y = &VarList /  noint selection=none;
+71         run;
+NOTE: Executing DATA step view: AddFakeY
+NOTE: DATA WORK.ADDFAKEY
+
+
+NOTE: There were 40 observations read from the data set WORK.INSURANCE.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC GLMSELECT data=WORK.ADDFAKEY
+
+NOTE: PROC GLMSELECT statement used.
+72
+73         /* show the names of the dummy variables */
+74         proc contents varnum data=Want(keep=&_GLSMOD);
+75         ods select Position;
+76         run;
+NOTE: PROC CONTENTS data=WORK.WANT
+

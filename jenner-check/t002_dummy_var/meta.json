@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_dummy_var",
+  "source_file": "dummy_var.sas",
+  "source_blob_sha": "7cc23cd71d8f89a7190569ec0e405adb9ebe0334",
+  "source_commit": "24a0aa64699eba5be6ddee59083a91365ed1b75a",
+  "notes": "input dataset supplied as a 40-row datalines sample of insurance.csv; script unchanged"
+}

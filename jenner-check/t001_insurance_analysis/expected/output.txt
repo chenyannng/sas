@@ -1,0 +1,177 @@
+                                                   The Jenner System                06:06 Monday, December 7, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.INSURANCE         Observations          40
+                          Member Type          DATA                   Variables             7
+                          Engine               PARQUET                Indexes               0
+                          Created              12/07/2026 06:06:05    Deleted Observations  0
+                          Last Modified        12/07/2026 06:06:05    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_7185ae58c5174211a88c3df713dc56f7/work/3aa139cd-ee50-4a6c-b455-ca2e2ccbbc4e/insurance.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867330
+Access Permission  rw-r--r--
+File Size (bytes)  5395
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              4    age         Num       8
+                                              5    bmi         Num       8
+                                              7    charges     Num       8
+                                              6    children    Num       8
+                                              3    region      Char      9
+                                              1    sex         Char      6
+                                              2    smoker      Char      3
+
+                                                   The Jenner System                06:06 Monday, December 7, 2026     2
+
+                    Obs    sex       smoker    region       age      bmi     children      charges
+
+                      1    female     yes      southwest     19    27.900        0       16884.92400
+                      2    male       no       southeast     18    33.770        1        1725.55230
+                      3    male       no       southeast     28    33.000        3        4449.46200
+                      4    male       no       northwest     33    22.705        0       21984.47061
+                      5    male       no       northwest     32    28.880        0        3866.85520
+                      6    female     no       southeast     31    25.740        0        3756.62160
+                      7    female     no       southeast     46    33.440        1        8240.58960
+                      8    female     no       northwest     37    27.740        3        7281.50560
+                      9    male       no       northeast     37    29.830        2        6406.41070
+                     10    female     no       northwest     60    25.840        0       28923.13692
+
+                                                   The Jenner System                06:06 Monday, December 7, 2026     3
+
+                                                   The FREQ Procedure
+
+                                            sex       Frequency     Percent
+                                            -------------------------------
+                                            female          17       42.50
+                                            male            23       57.50
+
+                                           children    Frequency     Percent
+                                           ---------------------------------
+                                                  0          22       55.00
+                                                  1           9       22.50
+                                                  2           4       10.00
+                                                  3           4       10.00
+                                                  5           1        2.50
+
+                                            smoker    Frequency     Percent
+                                            -------------------------------
+                                            no              30       75.00
+                                            yes             10       25.00
+
+                                           region       Frequency     Percent
+                                           ----------------------------------
+                                           northeast           9       22.50
+                                           northwest          10       25.00
+                                           southeast           9       22.50
+                                           southwest          12       30.00
+                                                   The Jenner System                06:06 Monday, December 7, 2026     4
+
+                                                   The CORR Procedure
+
+                                   4  Variables:  age      children bmi      charges
+
+
+                                                   Simple Statistics
+
+                   Variable         N         Mean      Std Dev         Sum     Minimum      Maximum
+
+                   age             40     36.90000     15.98685        1476    18.00000     63.00000
+                   children        40      0.85000      1.21000    34.00000     0.00000      5.00000
+                   bmi             40     30.45575      5.91199        1218    17.38500     42.13000
+                   charges         40  15215.03600  14852.45692      608601  1137.01100  51194.55914
+
+
+                                        Pearson Correlation Coefficients, N = 40
+                                              Prob > |r| under H0: Rho=0
+
+                                               age      children           bmi       charges
+
+                            age            1.00000       0.00451       0.19391       0.23322
+                                                          0.9780        0.2306        0.1475
+
+                            children       0.00451       1.00000       0.01077      -0.12051
+                                            0.9780                      0.9474        0.4589
+
+                            bmi            0.19391       0.01077       1.00000       0.49496
+                                            0.2306        0.9474                      0.0012
+
+                            charges        0.23322      -0.12051       0.49496       1.00000
+                                            0.1475        0.4589        0.0012
+                                                   The Jenner System                06:06 Monday, December 7, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: charges                                               
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                   3  2413038097  804346032      4.68    0.0074
+                          Error                  36  6190185492  171949597                    
+                          Corrected Total        39  8603223589                               
+
+                               Root MSE         13112.95531    R-Square            0.2805
+                               Dependent Mean   15215.03600    Adj R-Sq            0.2205
+                               Coeff Var           86.18419
+
+                                                  Parameter Estimates                         
+
+                          Variable         DF     Estimate  Standard Error   t Value  Pr > |t|
+                          ---------  --------  -----------  --------------  --------  --------
+                          Intercept         1       -24222           11445     -2.12    0.0413
+                          age               1    132.78472       133.88401      0.99    0.3279
+                          children          1  -1549.06542      1735.43772     -0.89    0.3780
+                          bmi               1   1177.25340       362.05885      3.25    0.0025
+
+                                                   The Jenner System                06:06 Monday, December 7, 2026     6
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: charges                                               
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   5  7363128246  1472625649     40.38    <.0001
+                         Error                  34  1240095343    36473392                    
+                         Corrected Total        39  8603223589                                
+
+                               Root MSE          6039.32053    R-Square            0.8559
+                               Dependent Mean   15215.03600    Adj R-Sq            0.8347
+                               Coeff Var           39.69311
+
+                                                  Parameter Estimates                          
+
+                        Variable            DF     Estimate  Standard Error   t Value  Pr > |t|
+                        ------------  --------  -----------  --------------  --------  --------
+                        Intercept            1  -9820.81486      5744.07419     -1.71    0.0964
+                        age                  1    318.78359        70.89118      4.50    <.0001
+                        gender               1   3561.87247      2260.36885      1.58    0.1243
+                        smoke_or_not         1        29304      2538.08518     11.55    <.0001
+                        children             1    638.40790       844.12954      0.76    0.4547
+                        bmi                  1    110.19600       191.26500      0.58    0.5683
+
